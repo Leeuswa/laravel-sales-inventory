@@ -1,0 +1,219 @@
+/* ===================================================
+   GLOBAL (Sticky Lemon Theme)
+=================================================== */
+body {
+    background: #FFF9EC; /* 파스텔 아이보리 */
+    color: #424242;
+    font-family: 'Pretendard', sans-serif;
+}
+
+.container {
+    background: #FFFFFF;
+    padding: 30px 35px;
+    border-radius: 20px;
+    margin-top: 30px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+
+/* ===================================================
+   NAVIGATION (화이트 + 파스텔 + 라운드)
+=================================================== */
+.navbar {
+    background: #FFFFFF !important;
+    border-bottom: 2px solid #F2DFBB;
+    padding: 15px 25px;
+    box-shadow: 0 5px 16px rgba(0,0,0,0.04);
+}
+
+.navbar-brand {
+    color: #FFB84C !important; 
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: .5px;
+}
+
+.nav-link {
+    color: #6B6B6B !important;
+    font-weight: 600;
+    padding: 10px 14px !important;
+    border-radius: 10px;
+}
+.nav-link:hover {
+    background: #FFEAC2 !important;
+    color: #FF9E1F !important;
+}
+
+
+/* ===================================================
+   CAROUSEL (Sticky Lemon Style)
+=================================================== */
+.slide-img {
+    height: 260px !important;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 3px solid #FFE8C7;
+    filter: brightness(0.97);
+}
+
+
+/* ===================================================
+   TITLE BAR (파스텔 박스)
+=================================================== */
+.my-title,
+h5.my-title,
+h4.my-title {
+    background: #FFDFA8 !important;
+    color: #444;
+    padding: 14px 22px;
+    font-size: 19px;
+    font-weight: 700;
+    border-radius: 12px;
+    margin: 20px 0;
+    box-shadow: 0 4px 10px rgba(255,205,140,0.35);
+}
+
+
+/* ===================================================
+   TABLE STYLE
+=================================================== */
+table {
+    width: 100%;
+    background: #FFFFFF;
+    border-radius: 12px;
+}
+
+.table-hover tbody tr:hover {
+    background: #FFF4DF !important;
+    transition: 0.18s;
+}
+
+.mycolor2 {
+    background-color: #FFC878 !important;
+    color: #fff !important;
+    font-weight: 700;
+}
+
+.table-bordered td, 
+.table-bordered th {
+    border: 1px solid #F2DFBB !important;
+}
+
+
+/* ===================================================
+   FORM INPUT (파스텔 입력창)
+=================================================== */
+.form-control {
+    background: #FFF5E4 !important;
+    border: 2px solid #FDE3BA !important;
+    color: #444 !important;
+    border-radius: 12px;
+}
+.form-control:focus {
+    background: #FFFFFF !important;
+    border-color: #FFBF5E !important;
+    box-shadow: 0 0 8px rgba(255,175,69,0.35);
+}
+
+.input-group-text {
+    background: #FFBF5E !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 700;
+}
+
+
+/* ===================================================
+   BUTTONS (Sticky Lemon Pastel Buttons)
+=================================================== */
+.btn-add {
+    background: #FFBF5E !important;
+    color: #fff !important;
+    padding: 9px 20px !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 3px 15px rgba(255,191,94,0.3);
+}
+.btn-add:hover {
+    background: #FFA93E !important;
+}
+
+.btn-search {
+    background: #FFC878 !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    border-radius: 10px !important;
+}
+.btn-search:hover {
+    background: #FFB44E !important;
+}
+
+.btn-del {
+    background: #FF8A8A !important;
+    color: white !important;
+    border-radius: 10px !important;
+    font-weight: 700;
+}
+.btn-del:hover {
+    background: #FF6D6D !important;
+}
+
+
+/* ===================================================
+   DATETIME PICKER
+=================================================== */
+.bootstrap-datetimepicker-widget {
+    background: #FFFFFF !important;
+    border: 2px solid #FDE3BA !important;
+    border-radius: 12px !important;
+    padding: 10px !important;
+}
+
+.bootstrap-datetimepicker-widget table td,
+.bootstrap-datetimepicker-widget table th {
+    padding: 6px !important;
+    font-size: 13px !important;
+}
+
+.bootstrap-datetimepicker-widget table td.active,
+.bootstrap-datetimepicker-widget table td.active:hover {
+    background: #FFBF5E !important;
+    color: #fff !important;
+    border-radius: 6px;
+}
+
+
+/* ===================================================
+   ORIGINAL SHOP CSS (교수님 기능 유지)
+=================================================== */
+a:link { text-decoration: none; }
+.mymargin5 { margin:5px 0px; }
+
+.mycolor1 { background-color: #FFC878 !important; color:white !important; }
+.mycolor3 { background-color: #FFF7D1 !important; }
+
+.mythumb_box { 
+    font-size: 14px; 
+    text-align:center; 
+    border:1px solid #f5e3c2; 
+    padding:6px; 
+    margin:5px 0; 
+    border-radius:12px;
+}
+
+.mythumb_image { 
+    height:150px; 
+    max-width:100%; 
+    margin-bottom:3px; 
+    border-radius:10px;
+}
+
+.mynopic { 
+    background:#FFEDD6; 
+    width:98%; 
+    height:140px; 
+    border:1px solid #F4D7B6; 
+    border-radius:10px; 
+    margin:3px; 
+}
