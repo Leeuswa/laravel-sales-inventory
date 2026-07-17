@@ -1,43 +1,85 @@
-# Laravel Sales Inventory
+# Laravel Sales Inventory — 판매·재고 관리 시스템
 
-Laravel 기반 매출·재고 관리 프로젝트입니다. 상품, 분류, 입출고 장부, 통계와 차트 기능을 포함합니다.
+Laravel 기반의 매출·재고 관리 웹 애플리케이션입니다.
+상품·분류 관리, 입고/출고 장부, 기간별 매출 집계, 크로스탭 통계, 차트 시각화, 엑셀 출력까지 판매 관리 업무의 흐름 전체를 구현했습니다.
+
+- **형태**: 개인 프로젝트
+- **기간**: 2025.09 – 2025.11
+- **수상**: Laravel 웹 솔루션 경진대회 최우수상
+
+---
+
+## 기술 스택
+
+| 구분 | 기술 |
+|------|------|
+| Language | PHP 8.2+ |
+| Framework | Laravel 12 (MVC) |
+| View | Blade Template |
+| Database | MySQL/MariaDB (또는 SQLite) |
+| Library | Intervention Image (이미지 처리), PhpSpreadsheet (엑셀 출력) |
+| 기타 | AJAX 비동기 처리, Chart 시각화 |
+
+---
 
 ## 주요 기능
-- 회원 관리 및 로그인/로그아웃
-- 상품 등록, 수정, 삭제, 조회
-- 상품 분류 관리
-- 입고/출고 장부 관리
-- 재고 조회 및 상품 검색
-- 기간별 매출 조회 및 엑셀 출력
-- 베스트 상품, 크로스탭, 차트 기능
-- 이미지 업로드 및 AJAX 처리
 
-## 사용 기술
-- PHP 8.2+
-- Laravel 12
-- Blade Template
-- MySQL/MariaDB 또는 SQLite
-- Composer
-- Intervention Image
-- PhpSpreadsheet
+### 기준 정보 관리
+- 회원 관리, 로그인/로그아웃 (`LoginController`, `MemberController`)
+- 상품 등록·수정·삭제·조회, 이미지 업로드 (`ProductController`, `PictureController`)
+- 상품 분류(구분) 관리 (`GubunController`)
+
+### 입출고 장부
+- 입고 장부 / 출고 장부 분리 관리 (`JangbuiController` / `JangbuoController`)
+- 장부 기록 기반 실시간 재고 조회
+- 상품 검색 (`FindproductController`)
+
+### 통계 / 분석
+- **기간별 매출 조회** — `whereBetween`으로 기간 필터링 후 집계, 엑셀(xlsx) 다운로드 지원 (`GiganController` + PhpSpreadsheet)
+- **크로스탭 통계** — 상품별 `groupBy` 집계로 교차 분석표 생성 (`CrosstabController`)
+- **베스트 상품** — 판매량 상위 상품 집계 (`BestController`)
+- **차트 시각화** — 매출/판매 데이터를 차트로 렌더링 (`ChartController`)
+
+---
+
+## 프로젝트 구조
+
+```text
+app/
+├── Http/Controllers/    기능별 컨트롤러 (상품·분류·장부·통계·차트 등 14개)
+└── Models/              Eloquent 모델 (Product, Gubun, Jangbu, Member)
+routes/web.php           라우트 정의
+resources/views/         Blade 뷰 (기능별 디렉터리 구성)
+database/migrations/     테이블 마이그레이션
+```
+
+---
+
+## 구현 포인트
+
+- **Eloquent 관계와 조인 집계**: 장부(Jangbu)–상품(Product)–분류(Gubun)를 연결해 기간별 매출과 크로스탭 통계를 쿼리 빌더의 `whereBetween`, `groupBy`, 집계 함수로 처리했습니다.
+- **AJAX 기반 화면 갱신**: 통계·차트 화면에서 조건 변경 시 페이지 전체 리로드 없이 데이터 영역만 비동기로 갱신하도록 구현했습니다 (`AjaxController`).
+- **엑셀 리포트 출력**: PhpSpreadsheet로 기간별 매출 조회 결과를 xlsx 파일로 생성해 다운로드하도록 구현, 실무에서 요구되는 리포트 출력 흐름을 경험했습니다.
+- **이미지 처리**: Intervention Image로 상품 이미지 업로드 시 리사이징 처리.
+
+---
 
 ## 실행 방법
 
 ```bash
 composer install
-cp .env.example .env
+cp .env.example .env       # DB 접속 정보 설정
 php artisan key:generate
 php artisan migrate
 php artisan storage:link
-php artisan serve
+php artisan serve          # http://localhost:8000
 ```
 
-## GitHub 업로드 시 제외한 항목
-- `.env`
-- `vendor/`
-- `node_modules/`
-- 로그, 세션, 캐시 파일
-- 로컬 SQLite DB 파일
+### 저장소 제외 항목
+`.env`, `vendor/`, `node_modules/`, 로그·세션·캐시, 로컬 SQLite DB 파일
 
-## 포트폴리오 설명
-이 프로젝트는 Laravel MVC 구조를 기반으로 Controller, Model, View, Route를 구성하고 데이터베이스와 연동하여 웹 서비스의 기본 CRUD 흐름을 구현한 실습 프로젝트입니다.
+---
+
+## 배운 점
+
+Laravel MVC 구조에서 Controller–Model–View–Route의 역할 분담을 익혔고, 특히 단순 CRUD를 넘어 **집계 쿼리, 교차 통계, 파일 출력** 같은 실무형 기능을 프레임워크 위에서 구현하는 경험을 했습니다. 이 경험은 이후 Spring Boot 프로젝트에서 QueryDSL로 동적 집계 쿼리를 다룰 때 기반이 되었습니다.
