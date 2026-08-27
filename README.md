@@ -9,6 +9,31 @@ Laravel 기반의 매출·재고 관리 웹 애플리케이션입니다.
 
 ---
 
+## 화면 미리보기
+
+### 대시보드 · 제품/재고 관리
+| 메인 대시보드 | 제품 · 재고 목록 |
+|:---:|:---:|
+| ![대시보드](docs/screenshots/01-dashboard.png) | ![제품 목록](docs/screenshots/02-product.png) |
+
+### 입출고 장부
+| 매입장 | 매출장 |
+|:---:|:---:|
+| ![매입장](docs/screenshots/04-jangbui.png) | ![매출장](docs/screenshots/05-jangbuo.png) |
+
+### 통계 · 분석
+| 기간별 매출 | 월별·제품별 크로스탭 |
+|:---:|:---:|
+| ![기간별 매출](docs/screenshots/06-gigan.png) | ![크로스탭](docs/screenshots/08-crosstab.png) |
+
+| 종류별 분포 차트 | BEST 제품 |
+|:---:|:---:|
+| ![차트](docs/screenshots/09-chart.png) | ![베스트](docs/screenshots/07-best.png) |
+
+> 위 화면은 `DemoSeeder`로 생성한 예시 데이터 기준입니다. 재현 방법은 아래 [실행 방법](#실행-방법)을 참고하세요.
+
+---
+
 ## 기술 스택
 
 | 구분 | 기술 |
@@ -72,8 +97,15 @@ cp .env.example .env       # DB 접속 정보 설정
 php artisan key:generate
 php artisan migrate
 php artisan storage:link
+php artisan db:seed --class=DemoSeeder   # (선택) 예시 제품·구분·입출고 장부 데이터 생성
 php artisan serve          # http://localhost:8000
 ```
+
+`DemoSeeder`는 위 [화면 미리보기](#화면-미리보기)와 동일한 예시 데이터(구분·제품·입출고 장부)를 만들어 줍니다.
+로그인 계정은 관리자 `admin` / `admin123`, 직원 `staff` / `staff123` 입니다.
+
+> 월별·연도별 통계(크로스탭·차트)는 `month()`·`year()` 등 MySQL/MariaDB 함수를 사용하므로,
+> 통계 기능까지 확인하려면 SQLite가 아닌 MySQL/MariaDB로 실행하는 것을 권장합니다.
 
 ### 저장소 제외 항목
 `.env`, `vendor/`, `node_modules/`, 로그·세션·캐시, 로컬 SQLite DB 파일
